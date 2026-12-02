@@ -112,6 +112,19 @@ APP = {
     "android": "Android 8.0 or newer",
 }
 
+PC_REPO_URL = "https://github.com/Rohit-Bhai-Youtube/ROM_Flasher_Tool_For_PC"
+EXE_URL = PC_REPO_URL + "/releases/latest/download/ROM_Flasher_Tool_For_PC.exe"
+PC_RELEASES_URL = PC_REPO_URL + "/releases"
+
+PC_APP = {
+    "version": "v3.1.1",
+    "released": "02 Dec 2026",
+    "size": "30.4 MB",
+    "bytes": "31843267",
+    "sha256": "E9CE8706428D9585AA5EC262570D9D3238DDA8BA052C4F5AEBB81182607D347F",
+    "os": "Windows 10 / 11 (64-bit)",
+}
+
 # Where "send me a message" lands. FormSubmit needs no account: the first
 # submission mails an activation link to this address, one click and it is live.
 CONTACT_EMAIL = "vrohit3419@gmail.com"
@@ -1442,7 +1455,7 @@ def build_home(items, path="index.html"):
       <p class="hero-lead">%s &mdash; every single fastboot script and ROM install is verified in our hardware lab by Rohit Verma. Zero AI hallucinations. Zero bricked phones.</p>
       <div class="hero-actions">
         <a class="btn primary" href="videos.html">Browse all %d verified guides</a>
-        <a class="btn-outline btn-dl" href="download.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> <span>Download Rom Flasher Tool (Free)</span></a>
+        <a class="btn-outline btn-dl" href="download.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> <span>Download Rom Flasher (Android &amp; PC)</span></a>
       </div>
     </div>
     <div class="hero-editorial-side">
@@ -2855,147 +2868,302 @@ def gear_box():
 
 
 def build_download():
-    """The page every Download button opens: what it does + a direct APK pull."""
+    """The dual-platform Download Hub: Android (USB-OTG) + Windows PC (.exe)."""
     faq = [
-        ("Is Rom Flasher really free?",
-         "Yes. The free Rom Flasher tool costs nothing &mdash; no sign-in, "
-         "nothing to type in, and no version you have to buy."),
-        ("Does it need a computer?",
-         "No. It runs on the phone itself and drives the other phone over a "
-         "USB-OTG cable, so you can flash without sitting at a PC."),
-        ("Which phones does it work with?",
-         "Anything with an unlocked bootloader that speaks fastboot &mdash; "
-         "Xiaomi, POCO, Redmi, OnePlus, OPPO, realme, vivo and iQOO, Google "
-         "Pixel and more."),
-        ("Which Android version do I need?",
-         "Android 8.0 or newer on the phone that runs the tool."),
-        ("How big is the download?",
-         "About 8.3&nbsp;MB. Installing a newer build on top of an older one "
-         "keeps your data and settings, because every release is signed with "
-         "the same key."),
-        ("Will I lose my data?",
-         "Unlocking the bootloader and flashing firmware usually wipe the "
-         "phone. Take a backup first, and only flash files built for your "
-         "exact device codename."),
+        ("Are both Rom Flasher tools really free?",
+         "Yes. Both the Android USB-OTG app and the Windows PC suite cost nothing "
+         "&mdash; no sign-in, no subscription, and no locked pro features."),
+        ("Which one should I download &mdash; Android or Windows PC?",
+         "Pick <b>Android (v1.6.0)</b> if you want to flash phone-to-phone over a "
+         "USB-OTG cable without a computer. Pick <b>Windows PC (v3.1.1)</b> if you "
+         "have a Windows 10/11 PC and want EDL 9008 / MTK BROM unbrick, Wireless ADB "
+         "QR pairing, Smart Mi Unlock, or 7.4s Stock Boot extraction."),
+        ("Does the Windows PC .EXE need Python or extra setup?",
+         "No. <code>ROM_Flasher_Tool_For_PC.exe</code> is a standalone 64-bit Windows "
+         "executable with built-in ADB/Fastboot tools and a 1-click Auto-Updater."),
+        ("Why does Windows SmartScreen or Android warn on first install?",
+         "Because both releases are independently published without paid enterprise "
+         "signing certificates. On Windows click <b>More info &rarr; Run anyway</b>; "
+         "on Android allow installs from your browser or file manager. You can verify "
+         "either file against the SHA-256 checksums above."),
+        ("Which phones do both tools support?",
+         "Any Android phone with an unlocked bootloader supporting Fastboot/ADB "
+         "&mdash; Xiaomi, POCO, Redmi, OnePlus, OPPO, realme, vivo, iQOO, Google "
+         "Pixel and more. The PC suite also supports Qualcomm EDL 9008 and MediaTek "
+         "BROM emergency unbrick."),
+        ("Will flashing erase my data?",
+         "Unlocking the bootloader and full Fastboot ROM flashes usually wipe user "
+         "data. Always take a backup first (both tools include IMEI/EFS &amp; boot "
+         "backup utilities) and flash firmware built strictly for your exact codename."),
     ]
 
-    features = [
-        ("Flashing", [
-            "Fastboot ROMs, straight from the <code>.bat</code> or <code>.sh</code> flash script",
-            "Sideload a ROM, GApps or Magisk from recovery",
-            "Custom images: <code>boot</code>, <code>vendor_boot</code>, <code>super</code>, <code>vbmeta</code>, custom partitions &amp; RAM boot",
-            "Sparse-chunk engine for big 4&ndash;8&nbsp;GB partitions",
-            "A/B slot manager with standard AOSP switching &amp; safety checks",
+    android_features = [
+        ("Phone-to-Phone Flashing", [
+            "Fastboot ROMs straight from <code>.bat</code> or <code>.sh</code> flash scripts over USB-OTG",
+            "ADB Sideload for Custom ROMs, GApps, and Magisk from recovery",
+            "Individual partitions: <code>boot</code>, <code>init_boot</code>, <code>vendor_boot</code>, <code>super</code>, <code>vbmeta</code>",
+            "Sparse-chunk engine for large 4&ndash;8&nbsp;GB dynamic partitions",
+            "A/B slot manager with standard switching &amp; MediaTek AVB safety checks",
         ]),
-        ("Tools &amp; recovery", [
+        ("Root, Backup &amp; Recovery", [
             "Universal IMEI / EFS backup &amp; restore (Qualcomm &amp; MediaTek)",
-            "Kernel backup, restore and AK3 flashing with target CPU ABI detection",
-            "Advanced 2&times;2 reboot modes (System, Recovery, Fastboot, FastbootD)",
-            "Root wizard for KernelSU and Magisk",
-            "App installer for <code>.apk</code>, <code>.xapk</code> and <code>.apkm</code>",
-            "Debloater, remote file manager, device info, zero-lag command terminal",
+            "Kernel backup, restore, and AnyKernel3 (AK3) flashing with ABI detection",
+            "Root wizard for KernelSU, Magisk, APatch, and SukiSU Ultra",
+            "Universal installer for <code>.apk</code>, <code>.xapk</code>, and <code>.apkm</code>",
+            "Debloater, remote file manager, device info, and live command terminal",
         ]),
-        ("Extras", [
-            "High-speed payload dumper with zero-disk overhead (&lt;&nbsp;100ms manifest parsing)",
-            "ROM-wise backup picker",
-            "Video guides inside the app",
-            "Cancel an extraction at any point",
+        ("Extras &amp; Stability", [
+            "Zero-disk overhead payload dumper (&lt;&nbsp;100ms manifest parsing)",
+            "ForegroundService + WakeLock protection during flashing &amp; extraction",
+            "True Liquid Glass dock &amp; 120Hz smooth UI with My Projects showcase",
+            "In-app guides &amp; cancelable extraction at any stage",
         ]),
     ]
-    feats = "".join(
-        '<div class="feat"><h3>%s</h3><ul>%s</ul></div>'
-        % (name, "".join("<li>%s</li>" % line for line in lines))
-        for name, lines in features)
+
+    pc_features = [
+        ("1-Click Flashing &amp; Unbrick", [
+            "1-Click Fastboot Auto-Flasher (<code>.tgz</code>, <code>.zip</code>, <code>.tar</code>, <code>.7z</code> &amp; folders) with ARB Bypass &amp; BrickShield",
+            "EDL 9008 &amp; MTK BROM Unbrick: auto-scans Firehose, <code>rawprogram*.xml</code>, Scatter, DA &amp; Auth",
+            "Individual partition flasher + live <code>%</code> ADB Sideload streaming",
+            "Multi-device <code>-s &lt;serial&gt;</code> isolation &amp; silent background subprocesses",
+        ]),
+        ("Wireless ADB, Unlock &amp; Boot", [
+            "Wireless ADB pill with UDP <code>5353</code> mDNS auto-discovery, QR Code &amp; 6-digit pairing",
+            "Smart Bootloader Unlock (Standard Fastboot + integrated Mi Account Login &amp; Unlock)",
+            "7.4s Stock Boot Extractor via HTTP Range streaming (no full 6&ndash;8&nbsp;GB download needed)",
+            "370+ Xiaomi, POCO &amp; Redmi Official Fastboot/Recovery ROM Hub with region filters",
+        ]),
+        ("Root, Payload &amp; App Studio", [
+            "1-Click Root Studio (Android 10&ndash;17): KernelSU, Magisk, APatch &amp; SukiSU Ultra + clean uninstaller",
+            "Structured IMEI / EFS Studio with Rooted ADB <code>dd</code> restore &amp; synced backup picker",
+            "Payload Dumper Studio with Core Boot &amp; System/Vendor quick filters",
+            "Universal <code>.apk / .apks / .xapk</code> installer, 400+ Safe Debloater &amp; Game OBB Backup",
+        ]),
+    ]
+
+    def _render_feats(groups):
+        return "".join(
+            '<div class="feat"><h3>%s</h3><ul>%s</ul></div>'
+            % (name, "".join("<li>%s</li>" % line for line in lines))
+            for name, lines in groups)
+
+    android_feats = _render_feats(android_features)
+    pc_feats = _render_feats(pc_features)
+
+    pc_shots_meta = [
+        ("static/shots/pc_01_rom_and_partitions_flasher.webp", "ROM &amp; Partitions Flasher + Wireless ADB"),
+        ("static/shots/pc_02_payload_dumper_studio.webp", "Payload Dumper Studio"),
+        ("static/shots/pc_03_fastboot_roms_firmware_hub.webp", "370+ Xiaomi/POCO/Redmi Firmware Hub"),
+        ("static/shots/pc_04_apk_installer_and_debloater.webp", "APK Installer, Debloater &amp; OBB Backup"),
+        ("static/shots/pc_05_root_studio_kernelsu_magisk.webp", "1-Click Root Studio (KernelSU / Magisk)"),
+    ]
+    pc_shots_html = "".join(
+        '<button type="button" class="shot-card pad pc-shot" aria-label="View %s screenshot">'
+        '<img src="%s" alt="ROM Flasher Tool for PC — %s" loading="lazy">'
+        '<span class="dl-shots-caption">%s</span></button>'
+        % (cap, src, cap, cap)
+        for src, cap in pc_shots_meta
+    )
+    lightbox_html = render_shot_lightbox([src for src, _ in pc_shots_meta])
 
     faq_html = "".join(
         '<details class="faq"><summary>%s</summary>'
         '<div class="ans"><p>%s</p></div></details>' % (q, a)
         for q, a in faq)
 
-    body = """<h1>Download Rom Flasher</h1>
-<p>One free Android app that flashes the <em>other</em> phone. This phone runs
-the tool, a USB-OTG cable joins the two, and the app handles fastboot,
-recovery and sideloading for you &mdash; no PC and no terminal.</p>
+    star_svg = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="#f59e0b" '
+                'style="display:inline-block;vertical-align:text-bottom;margin-right:4px;" '
+                'aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 '
+                '18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>')
+    dl_svg = ('<svg class="gicon" viewBox="0 0 24 24" width="24" height="24" fill="none" '
+              'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" '
+              'stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5'
+              'a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline>'
+              '<line x1="12" y1="15" x2="12" y2="3"></line></svg>')
+    phone_svg = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+                 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                 '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>'
+                 '<line x1="12" y1="18" x2="12.01" y2="18"></line></svg>')
+    pc_svg = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+              'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+              '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>'
+              '<line x1="8" y1="21" x2="16" y2="21"></line>'
+              '<line x1="12" y1="17" x2="12" y2="21"></line></svg>')
 
-<div class="dl">
-  <div class="dlcard">
-    <h2>Get the tool</h2>
-    <p>The button always pulls the newest build published on GitHub, so you never
-    have to go hunting for the latest file.</p>
+    body = """<h1>Download Rom Flasher Suite</h1>
+<p>Two native, 100% free flashing tools built by Rohit Verma &mdash; pick the <strong>Android USB-OTG App</strong> to flash phone-to-phone with zero computer, or the <strong>Windows PC Suite</strong> for EDL 9008 / MTK BROM unbrick, Wireless ADB QR pairing, and 7.4s Stock Boot extraction.</p>
+
+<div class="dl-jump">
+  <a class="dl-jump-pill android" href="#android">Android App ({ver}) &middot; No PC</a>
+  <a class="dl-jump-pill pc" href="#pc">Windows PC Suite ({pc_ver}) &middot; .EXE</a>
+  <a class="dl-jump-pill" href="#compare">Compare Android vs PC</a>
+  <a class="dl-jump-pill" href="#deep-dive">Features &amp; Install Guide</a>
+</div>
+
+<div class="dl-suite">
+  <div id="android" class="dlcard dlcard-suite dlcard-android">
+    <div class="dl-card-top">
+      <span class="dl-badge android">Mobile &middot; No PC / USB-OTG</span>
+      <span class="dl-ver-pill">{ver} &middot; {released}</span>
+    </div>
+    <div class="dl-head-row">
+      <div class="dl-head-icon android">{phone_svg}</div>
+      <div>
+        <h2>Rom Flasher for Android</h2>
+        <div class="dl-subtitle">Flash one phone from another via USB-OTG</div>
+      </div>
+    </div>
+    <p class="dl-desc">Runs directly on an Android host phone with a USB-OTG cable &mdash; fastboot ROMs, ADB sideload, KernelSU/Magisk root, payload dumper, and EFS backup anywhere.</p>
     <a class="bigbtn" href="{apk}" rel="noopener">
-      <svg class="gicon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-      <span>Download {ver} for Android<small>{size} &middot; Android 8.0+ &middot;
-      free, no sign-in</small></span></a>
-    <a class="subbtn star" href="{repo}" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="16" height="16" fill="#f59e0b" style="display:inline-block;vertical-align:text-bottom;margin-right:4px;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Star on GitHub</a>
-    <a class="subbtn" href="{yt}" rel="noopener">Watch the step-by-step videos</a>
-    <a class="subbtn gh" href="{rel}" rel="noopener">{gh}Release notes on GitHub</a>
-    <p class="dis">If your browser warns about installing an app from outside the
-    Play Store, that is expected for a direct APK. Allow installs from your
-    browser or file manager and continue.</p>
+      {dl_svg}
+      <span>Download {ver} for Android<small>{size} &middot; app-release.apk &middot; Android 8.0+</small></span>
+    </a>
+    <div class="dl-subrow">
+      <a class="subbtn star" href="{repo}" rel="noopener" target="_blank">{star_svg}Star Android Repo</a>
+      <a class="subbtn gh" href="{rel}" rel="noopener" target="_blank">{gh}APK Releases</a>
+    </div>
+    <div class="dl-facts-box">
+      <ul class="facts">
+        <li><span>Version</span><b>{ver} ({released})</b></li>
+        <li><span>Package</span><b>app-release.apk ({size})</b></li>
+        <li><span>Requirement</span><b>{android} + USB-OTG</b></li>
+        <li><span>Price</span><b>Free &middot; No Sign-In</b></li>
+      </ul>
+    </div>
+    <div class="hash-row">
+      <span class="hash">SHA-256<br>{sha}</span>
+      <button type="button" class="copy-hash" data-hash="{sha}">Copy</button>
+    </div>
   </div>
-  <div class="dlcard">
-    <h2>Build facts</h2>
-    <ul class="facts">
-      <li><span>Latest version</span><b>{ver}</b></li>
-      <li><span>Released</span><b>{released}</b></li>
-      <li><span>Download size</span><b>{size}</b></li>
-      <li><span>File</span><b>app-release.apk</b></li>
-      <li><span>Runs on</span><b>{android}</b></li>
-      <li><span>Price</span><b>Free</b></li>
-    </ul>
-    <span class="hash">SHA-256<br>{sha}</span>
+
+  <div id="pc" class="dlcard dlcard-suite dlcard-pc">
+    <div class="dl-card-top">
+      <span class="dl-badge pc">Windows 64-Bit &middot; Standalone .EXE</span>
+      <span class="dl-ver-pill">{pc_ver} &middot; {pc_released}</span>
+    </div>
+    <div class="dl-head-row">
+      <div class="dl-head-icon pc">{pc_svg}</div>
+      <div>
+        <h2>Rom Flasher Tool for PC</h2>
+        <div class="dl-subtitle">Apple Liquid Glass Desktop Suite</div>
+      </div>
+    </div>
+    <p class="dl-desc">Full Windows 10/11 desktop workstation: 1-click Fastboot &amp; ARB bypass, Wireless ADB QR/mDNS, Smart Mi Unlock, EDL 9008 &amp; MTK BROM unbrick, and 7.4s Boot Extractor.</p>
+    <a class="bigbtn bigbtn-pc" href="{exe}" rel="noopener">
+      {dl_svg}
+      <span>Download {pc_ver} for Windows PC<small>{pc_size} &middot; ROM_Flasher_Tool_For_PC.exe &middot; Win 10/11</small></span>
+    </a>
+    <div class="dl-subrow">
+      <a class="subbtn star" href="{pc_repo}" rel="noopener" target="_blank">{star_svg}Star PC Repo</a>
+      <a class="subbtn gh" href="{pc_rel}" rel="noopener" target="_blank">{gh}EXE Releases</a>
+    </div>
+    <div class="dl-facts-box">
+      <ul class="facts">
+        <li><span>Version</span><b>{pc_ver} ({pc_released})</b></li>
+        <li><span>Executable</span><b>ROM_Flasher_Tool_For_PC.exe ({pc_size})</b></li>
+        <li><span>Requirement</span><b>{pc_os}</b></li>
+        <li><span>Auto-Updater</span><b>Built-in 1-Click Updater</b></li>
+      </ul>
+    </div>
+    <div class="hash-row">
+      <span class="hash">SHA-256<br>{pc_sha}</span>
+      <button type="button" class="copy-hash" data-hash="{pc_sha}">Copy</button>
+    </div>
   </div>
 </div>
 
-<h2>What is inside</h2>
-<div class="feats">{feats}</div>
+<div class="screenshots-section">
+  <h3>Inside the Windows PC Suite (Click any screen to zoom)</h3>
+  <div class="screenshots-grid pad">{pc_shots}</div>
+</div>
 
-<h2>How to install</h2>
-<ol class="steps">
-  <li><b>Download the APK</b> with the button above. It lands in your phone's
-  Downloads folder.</li>
-  <li><b>Allow the install.</b> Android will ask for permission to install apps
-  from your browser or file manager &mdash; say yes, then install.</li>
-  <li><b>Open ROM Flasher</b> and connect the target phone with a USB-OTG cable.
-  The app shows the device as soon as fastboot sees it.</li>
-  <li><b>Pick what you want to do</b> &mdash; flash a ROM, sideload a package,
-  back up a kernel, or just check the device info first.</li>
-</ol>
+<h2 id="compare">Android vs Windows PC &mdash; Which One Should You Pick?</h2>
+<div class="tablewrap">
+  <table class="pro-table">
+    <thead>
+      <tr>
+        <th class="align-left">Capability</th>
+        <th class="align-center">Android App ({ver})</th>
+        <th class="align-center">Windows PC ({pc_ver})</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="align-left"><strong>Host Hardware Needed</strong></td><td class="align-center">Android 8.0+ Phone + USB-OTG</td><td class="align-center">Windows 10 / 11 (64-bit) PC</td></tr>
+      <tr><td class="align-left"><strong>1-Click Fastboot ROM &amp; ARB Bypass</strong></td><td class="align-center">&#9989; Over USB-OTG</td><td class="align-center">&#9989; + BrickShield Check</td></tr>
+      <tr><td class="align-left"><strong>ADB Sideload &amp; Partition Flasher</strong></td><td class="align-center">&#9989; Live Progress</td><td class="align-center">&#9989; Live % + Multi-Device</td></tr>
+      <tr><td class="align-left"><strong>Wireless ADB (mDNS + QR Pairing)</strong></td><td class="align-center">&#9889; Connect Target</td><td class="align-center">&#9989; Auto-Discover + QR Code</td></tr>
+      <tr><td class="align-left"><strong>Smart Mi Account Bootloader Unlock</strong></td><td class="align-center">&#10060; Fastboot Only</td><td class="align-center">&#9989; Integrated Mi Auth Popup</td></tr>
+      <tr><td class="align-left"><strong>EDL 9008 &amp; MTK BROM Hard-Brick Unbrick</strong></td><td class="align-center">&#10060; Requires PC Drivers</td><td class="align-center">&#9989; Firehose / Scatter / DA</td></tr>
+      <tr><td class="align-left"><strong>7.4s Stock Boot Extractor (No Full ROM)</strong></td><td class="align-center">&#127760; Via Website</td><td class="align-center">&#9989; Built-In HTTP Range Pull</td></tr>
+      <tr><td class="align-left"><strong>1-Click Root Studio (KernelSU/Magisk/APatch/SukiSU)</strong></td><td class="align-center">&#9989; Built-In</td><td class="align-center">&#9989; Android 10&ndash;17 + Uninstaller</td></tr>
+      <tr><td class="align-left"><strong>Structured IMEI / EFS Backup &amp; Restore</strong></td><td class="align-center">&#9989; Qualcomm &amp; MTK</td><td class="align-center">&#9989; Rooted DD + Synced Picker</td></tr>
+      <tr><td class="align-left"><strong>Universal APK / Split APKS / Debloater</strong></td><td class="align-center">&#9989; Built-In</td><td class="align-center">&#9989; + Game OBB Backup Script</td></tr>
+    </tbody>
+  </table>
+</div>
 
-<h2>What you need</h2>
-<ul>
-  <li>A phone to run the tool on: <b>Android 8.0 or newer</b></li>
-  <li>A <b>USB-OTG cable</b> to reach the phone being flashed</li>
-  <li>An <b>unlocked bootloader</b> on the target phone for flashing jobs</li>
-  <li>Files built for your <b>exact device codename</b> &mdash; never guess</li>
-</ul>
+<h2 id="deep-dive">Features, Setup &amp; Release Notes</h2>
+<div class="dl-tabs" role="tablist" aria-label="Select platform details">
+  <button type="button" class="dl-tab active" data-tab="android" role="tab" aria-selected="true" aria-controls="panel-android">Android App ({ver})</button>
+  <button type="button" class="dl-tab" data-tab="pc" role="tab" aria-selected="false" aria-controls="panel-pc">Windows PC Suite ({pc_ver})</button>
+</div>
+
+<div id="panel-android" class="dl-panel" role="tabpanel">
+  <h3>What is inside Android {ver}</h3>
+  <div class="feats">{android_feats}</div>
+
+  <h3>How to install on Android</h3>
+  <ol class="steps">
+    <li><b>Download <code>app-release.apk</code></b> ({size}) using the red Android button above.</li>
+    <li><b>Allow unknown installs</b> when Android prompts for your browser or file manager, then tap Install.</li>
+    <li><b>Connect the target phone via USB-OTG</b> &mdash; Rom Flasher detects Fastboot, FastbootD, and ADB modes automatically.</li>
+    <li><b>Pick your workflow</b> &mdash; Auto-Flash ROM, Sideload ZIP, Root Studio, Payload Dumper, or IMEI/EFS Backup.</li>
+  </ol>
+
+  <h3>Fresh in {ver}</h3>
+  <ul>
+    <li><b>True Liquid Glass Dock &amp; 120Hz Smoothness:</b> Live backdrop refraction lens with haptic drag ticks, adaptive frame-synced expand-scroll, and spring transitions.</li>
+    <li><b>My Projects Live Showcase:</b> Live auto-synced GitHub projects dialog right inside the app.</li>
+    <li><b>Background Protection &amp; USB Fixes:</b> ForegroundService + WakeLock during flashing, MediaTek &amp; Samsung USB filters, Android 14+ USB permission fixes, and fastbootd re-enumeration.</li>
+    <li><b>Brick-Safety &amp; Engine Hardening:</b> MediaTek VBMeta safety guard, active-slot-only GSI cleanup, streaming EFS backups, and stricter PayloadDumper validation.</li>
+  </ul>
+</div>
+
+<div id="panel-pc" class="dl-panel" role="tabpanel" hidden>
+  <h3>What is inside Windows PC {pc_ver}</h3>
+  <div class="feats">{pc_feats}</div>
+
+  <h3>How to run on Windows 10 / 11</h3>
+  <ol class="steps">
+    <li><b>Download <code>ROM_Flasher_Tool_For_PC.exe</code></b> ({pc_size}) using the gold Windows PC button above. No Python installation needed.</li>
+    <li><b>Allow Windows SmartScreen</b> if shown: click <b>More info &rarr; Run anyway</b> (or verify the SHA-256 checksum first).</li>
+    <li><b>Connect via USB or Wireless ADB:</b> Use the built-in Driver installer / ADB &amp; Fastboot tools or pair wirelessly via mDNS / QR code.</li>
+    <li><b>Stay up to date:</b> The built-in 1-Click Auto-Updater alerts you whenever a newer PC build is published.</li>
+  </ol>
+
+  <h3>Highlights in the Windows PC Suite</h3>
+  <ul>
+    <li><b>Wireless ADB &amp; Apple Glass HUD:</b> Live diagnostics (Device, Codename, Battery, Slot A/B, Security Patch, Bootloader status) + mDNS discovery &amp; QR pairing.</li>
+    <li><b>EDL 9008 &amp; MTK BROM Unbrick:</b> Scans Firehose, <code>rawprogram*.xml</code>, <code>patch*.xml</code>, Scatter, DA &amp; Auth files to revive hard-bricked devices.</li>
+    <li><b>7.4s Stock Boot Extractor &amp; 370+ Firmware Hub:</b> Extracts <code>boot.img</code> / <code>init_boot.img</code> via HTTP Range streaming without downloading full 6&ndash;8&nbsp;GB packages.</li>
+    <li><b>Smart Bootloader Unlock &amp; Root Studio:</b> Integrated Mi Account token flow plus KernelSU, Magisk, APatch &amp; SukiSU Ultra patching for Android 10&ndash;17.</li>
+  </ul>
+</div>
+
+<h2>Supported Brands &amp; Modes</h2>
 <div class="pills"><span class="pill">Xiaomi</span><span class="pill">POCO</span>
 <span class="pill">Redmi</span><span class="pill">OnePlus</span>
 <span class="pill">OPPO</span><span class="pill">realme</span>
 <span class="pill">vivo / iQOO</span><span class="pill">Google Pixel</span>
-<span class="pill">Android 8.0+</span><span class="pill">USB-OTG</span></div>
+<span class="pill">Android 8.0+ (USB-OTG)</span><span class="pill">Windows 10 / 11 (64-bit)</span>
+<span class="pill">EDL 9008 &amp; MTK BROM</span></div>
 
 <h2>Where do I get the ROM?</h2>
-<p>The tool flashes the files &mdash; it does not host them. Firmware goes stale
-within weeks and belongs to the manufacturer, so fetching it lives here on the
-site instead, where it can be kept current: <a href="downloader.html">open the
-ROM downloader</a>, type your phone, and it takes you to that brand's own
-Recovery ROM and Fastboot ROM download page. Magisk and KernelSU are linked
-there too.</p>
+<p>The tools flash firmware &mdash; they do not host stale files. Firmware updates frequently and belongs to each manufacturer, so fetching lives right here on the site: <a href="downloader.html">open the ROM downloader</a>, search your device, and jump straight to official Recovery and Fastboot ROM builds (or use the built-in Xiaomi/POCO/Redmi Firmware Hub inside the Windows PC tool).</p>
 
 <h2>The small things that make it work</h2>
-<p>Cables are the number one reason a phone never shows up in fastboot. These are
-the three I actually keep in the drawer.</p>
+<p>Cables and USB ports are the number one reason a phone drops out during fastboot or EDL flashing. These are the three items I actually keep on my desk.</p>
 {gear}
-
-<h2>Fresh in {ver}</h2>
-<p>Version 1.6.0 brings a true Liquid Glass UI overhaul, 120Hz smooth motion, and major core stability upgrades:</p>
-<ul>
-  <li><b>True Liquid Glass Dock &amp; 120Hz Smoothness:</b> Live backdrop refraction lens with haptic drag ticks, adaptive frame-synced expand-scroll across all cards, floating live operation pill, and spring dialog transitions.</li>
-  <li><b>My Projects Live Showcase:</b> New My Projects chip displaying live auto-synced public GitHub repositories with direct browser launch.</li>
-  <li><b>Background Protection &amp; USB Fixes:</b> Added ForegroundService + WakeLock during flashing/extraction, MediaTek &amp; Samsung USB filters, Android 14+ USB permission fixes, and fastbootd re-enumeration support.</li>
-  <li><b>Brick-Safety &amp; Engine Hardening:</b> MediaTek VBMeta safety guard, active-slot-only GSI cleanup, streaming EFS backups (no OOM), KernelSU su-variant reuse, and stricter FastExtractor / PayloadDumper error handling.</li>
-</ul>
 
 <h2>Questions people ask</h2>
 {faq}
@@ -3005,47 +3173,122 @@ the three I actually keep in the drawer.</p>
 <h2>Before you flash</h2>
 <p class="dis">Flashing firmware is risky. Back up first, keep a way to recover,
 and only flash files built for your exact model. Rom Flasher is not affiliated
-with Xiaomi, POCO, Redmi, Google or any ROM project, and you flash at your own
+with Xiaomi, POCO, Redmi, Google, Microsoft or any ROM project, and you flash at your own
 risk &mdash; the <a href="terms.html">terms</a> spell that out.</p>
 
 <h2>Did it save your evening?</h2>
 <p>Then the tool did exactly what it was built for. If you feel like saying
 thank you, here are the same two links the app shows on its own Donate screen.
-Both are completely optional &mdash; and both keep the free Rom Flasher tool free
-for the next person who needs it.</p>
+Both are completely optional &mdash; and both keep both the Android and PC tools free
+for the next person who needs them.</p>
 {thanks}
 
 <h2 id="talk-to-me">Tell me what happened</h2>
-<p>Did a flash go sideways? Want a guide for a phone that is not here yet? A
-feature you keep wishing the app had? Type it below and it comes straight to my
-inbox &mdash; no account, no sign-in, nothing to install. I read every message
-and it genuinely decides what I build and film next.</p>
+<p>Did a flash go sideways? Need a feature in the Android app or Windows PC suite?
+Type it below and it comes straight to my inbox &mdash; no account, no sign-in,
+nothing to install. I read every message and it genuinely decides what I build and film next.</p>
 {form}
-""".format(repo=REPO_URL, apk=APK_URL, rel=RELEASES_URL, yt=CHANNEL_URL, gh=GH_LOGO,
-           ver=APP["version"], released=APP["released"], size=APP["size"],
-           android=APP["android"], sha=APP["sha256"], feats=feats,
-           faq=faq_html, ad=ad_slot("hub", ""), form=feedback_form(),
-           thanks=donate_strip(), gear=gear_box())
+{lightbox}
+<script>
+(function(){{
+  var tabs = document.querySelectorAll('.dl-tab');
+  var panels = {{
+    android: document.getElementById('panel-android'),
+    pc: document.getElementById('panel-pc')
+  }};
+  function activate(key){{
+    if (!panels[key]) return;
+    for (var i = 0; i < tabs.length; i++){{
+      var t = tabs[i];
+      var on = t.getAttribute('data-tab') === key;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    }}
+    for (var k in panels){{
+      if (panels[k]) panels[k].hidden = (k !== key);
+    }}
+  }}
+  for (var i = 0; i < tabs.length; i++){{
+    tabs[i].addEventListener('click', function(){{
+      activate(this.getAttribute('data-tab'));
+    }});
+  }}
+  var h = (window.location.hash || '').toLowerCase();
+  if (h === '#pc') activate('pc');
+  else if (h === '#android') activate('android');
+  else if (/windows/i.test(navigator.userAgent || '')) activate('pc');
+
+  var copyBtns = document.querySelectorAll('.copy-hash');
+  for (var j = 0; j < copyBtns.length; j++){{
+    copyBtns[j].addEventListener('click', function(){{
+      var btn = this;
+      var val = btn.getAttribute('data-hash') || '';
+      if (!val || !navigator.clipboard) return;
+      navigator.clipboard.writeText(val).then(function(){{
+        var old = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(function(){{
+          btn.textContent = old;
+          btn.classList.remove('copied');
+        }}, 1800);
+      }});
+    }});
+  }}
+}})();
+</script>
+""".format(
+        repo=REPO_URL, apk=APK_URL, rel=RELEASES_URL, gh=GH_LOGO,
+        ver=APP["version"], released=APP["released"], size=APP["size"],
+        android=APP["android"], sha=APP["sha256"],
+        pc_repo=PC_REPO_URL, exe=EXE_URL, pc_rel=PC_RELEASES_URL,
+        pc_ver=PC_APP["version"], pc_released=PC_APP["released"], pc_size=PC_APP["size"],
+        pc_os=PC_APP["os"], pc_sha=PC_APP["sha256"],
+        android_feats=android_feats, pc_feats=pc_feats, pc_shots=pc_shots_html,
+        lightbox=lightbox_html, faq=faq_html, ad=ad_slot("hub", ""),
+        form=feedback_form(), thanks=donate_strip(), gear=gear_box(),
+        phone_svg=phone_svg, pc_svg=pc_svg, dl_svg=dl_svg, star_svg=star_svg,
+    )
 
     blocks = [{
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "Rom Flasher",
-        "alternateName": "Rom Flasher Tool",
+        "name": "Rom Flasher (Android)",
+        "alternateName": "Rom Flasher Tool Android",
         "operatingSystem": "Android 8.0+",
         "applicationCategory": "UtilitiesApplication",
-        "applicationSubCategory": "Android flashing and ROM tools",
+        "applicationSubCategory": "Android USB-OTG flashing and ROM tools",
         "softwareVersion": APP["version"],
         "fileSize": APP["bytes"],
         "downloadUrl": APK_URL,
         "installUrl": APK_URL,
-        "url": SITE_URL + "/download.html",
+        "url": SITE_URL + "/download.html#android",
         "description": "Free Android tool that flashes fastboot ROMs, sideloads "
                        "packages and backs up kernels over USB-OTG, without a PC.",
         "author": {"@type": "Organization", "name": SITE, "url": SITE_URL},
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD",
                    "availability": "https://schema.org/InStock"},
         "screenshot": SITE_URL + "/static/app.png",
+    }, {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Rom Flasher Tool for PC",
+        "alternateName": "Rom Flasher Windows Suite",
+        "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Windows Android flashing, EDL unbrick and root suite",
+        "softwareVersion": PC_APP["version"],
+        "fileSize": PC_APP["bytes"],
+        "downloadUrl": EXE_URL,
+        "installUrl": EXE_URL,
+        "url": SITE_URL + "/download.html#pc",
+        "description": "Free Windows 10/11 desktop suite for 1-click Fastboot flashing, "
+                       "Wireless ADB QR pairing, Smart Mi Unlock, EDL 9008 & MTK BROM "
+                       "unbrick, and 7.4s Stock Boot extraction.",
+        "author": {"@type": "Organization", "name": SITE, "url": SITE_URL},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD",
+                   "availability": "https://schema.org/InStock"},
+        "screenshot": SITE_URL + "/static/shots/pc_01_rom_and_partitions_flasher.webp",
     }, {
         "@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": q,
@@ -3066,17 +3309,18 @@ and it genuinely decides what I build and film next.</p>
     head = "\n".join('<script type="application/ld+json">%s</script>'
                      % json.dumps(b, ensure_ascii=False) for b in blocks)
 
-    return page("Download Rom Flasher \u2014 free Android flashing tool (v%s)"
-                % APP["version"].lstrip("v"),
-                "Download the free Rom Flasher tool for Android. Flash fastboot "
-                "ROMs, sideload packages, back up kernels and flash custom "
-                "images over USB-OTG \u2014 no PC, no sign-in, %s." % APP["size"],
+    return page("Download Rom Flasher \u2014 Free Android & Windows PC Tool (%s / %s)"
+                % (APP["version"], PC_APP["version"]),
+                "Download the free Rom Flasher Suite for Android (USB-OTG APK, %s) and "
+                "Windows PC (standalone .exe, %s). Fastboot ROMs, Wireless ADB, Root "
+                "Studio, Payload Dumper, and EDL/BROM unbrick."
+                % (APP["size"], PC_APP["size"]),
                 '<article><div class="prose">%s</div></article>' % body,
                 "download.html", extra_head=head,
                 keywords=keywords_for(item={"tags": [
-                    "download rom flasher", "rom flasher apk",
-                    "rom flasher latest version", "free rom flasher tool",
-                    "android rom flasher apk", "flash rom apk", "otg flasher"]}),
+                    "download rom flasher", "rom flasher apk", "rom flasher tool for pc",
+                    "rom flasher exe", "rom flasher latest version", "free rom flasher tool",
+                    "android rom flasher apk", "windows fastboot tool", "otg flasher"]}),
                 image=SITE_URL + "/static/app.png")
 
 
