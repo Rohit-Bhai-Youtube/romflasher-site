@@ -104,11 +104,11 @@ APK_URL = REPO_URL + "/releases/latest/download/app-release.apk"
 RELEASES_URL = REPO_URL + "/releases"
 
 APP = {
-    "version": "v1.6.0",
-    "released": "28 Nov 2026",
+    "version": "v1.6.1",
+    "released": "02 Dec 2026",
     "size": "9.3 MB",
-    "bytes": "9703742",
-    "sha256": "9F6DC1B4E6FFF0A3BBF71DB1950BAC26690661742A0B50C9C92BCAF06F0741F3",
+    "bytes": "9707838",
+    "sha256": "465BCD278BEAB0E09969A69B824DA6302E7388939E4A0D98DF43C17F4D333064",
     "android": "Android 8.0 or newer",
 }
 
@@ -3122,10 +3122,10 @@ def build_download():
 
   <h3>Fresh in {ver}</h3>
   <ul>
-    <li><b>True Liquid Glass Dock &amp; 120Hz Smoothness:</b> Live backdrop refraction lens with haptic drag ticks, adaptive frame-synced expand-scroll, and spring transitions.</li>
+    <li><b>Pure Deep AMOLED Black (#000000) UI:</b> True pitch-black OLED background, splash screen, and system bars with zero colored background haze.</li>
+    <li><b>Crystal-Clear Water Glass Dock:</b> Neutral transparent liquid glass dock with 120Hz refractive droplet physics and zero color tint.</li>
     <li><b>My Projects Live Showcase:</b> Live auto-synced GitHub projects dialog right inside the app.</li>
-    <li><b>Background Protection &amp; USB Fixes:</b> ForegroundService + WakeLock during flashing, MediaTek &amp; Samsung USB filters, Android 14+ USB permission fixes, and fastbootd re-enumeration.</li>
-    <li><b>Brick-Safety &amp; Engine Hardening:</b> MediaTek VBMeta safety guard, active-slot-only GSI cleanup, streaming EFS backups, and stricter PayloadDumper validation.</li>
+    <li><b>Background Protection &amp; Brick-Safety:</b> ForegroundService + WakeLock during flashing, MediaTek VBMeta safety guard, active-slot GSI cleanup, and streaming EFS backups.</li>
   </ul>
 </div>
 
