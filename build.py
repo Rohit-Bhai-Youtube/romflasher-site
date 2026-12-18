@@ -104,11 +104,11 @@ APK_URL = REPO_URL + "/releases/latest/download/app-release.apk"
 RELEASES_URL = REPO_URL + "/releases"
 
 APP = {
-    "version": "v1.6.1",
-    "released": "02 Dec 2026",
-    "size": "9.3 MB",
-    "bytes": "9707838",
-    "sha256": "465BCD278BEAB0E09969A69B824DA6302E7388939E4A0D98DF43C17F4D333064",
+    "version": "v1.6.2",
+    "released": "18 Dec 2026",
+    "size": "9.5 MB",
+    "bytes": "9959342",
+    "sha256": "299C6F949A49EC9CB7603956924370032A0CF5D0CAD0C7C694CC06CD2D275CFA",
     "android": "Android 8.0 or newer",
 }
 
@@ -118,7 +118,7 @@ PC_RELEASES_URL = PC_REPO_URL + "/releases"
 
 PC_APP = {
     "version": "v3.1.1",
-    "released": "02 Dec 2026",
+    "released": "18 Dec 2026",
     "size": "30.4 MB",
     "bytes": "31843267",
     "sha256": "E9CE8706428D9585AA5EC262570D9D3238DDA8BA052C4F5AEBB81182607D347F",
