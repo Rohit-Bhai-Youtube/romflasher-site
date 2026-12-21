@@ -4603,6 +4603,11 @@ def main():
         elif os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, "static", name), dirs_exist_ok=True)
 
+    # Copy DIPRESSION Studio landing & legal pages to dist/studio/
+    studio_dir = os.path.join(HERE, "studio")
+    if os.path.isdir(studio_dir):
+        shutil.copytree(studio_dir, os.path.join(DIST, "studio"), dirs_exist_ok=True)
+
     # The phone index the downloader's search box reads. It is a file of its
     # own rather than a script tag because it is far too big to inline: a few
     # hundred phones with every build each would swamp the page. The browser
