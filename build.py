@@ -104,11 +104,11 @@ APK_URL = REPO_URL + "/releases/latest/download/app-release.apk"
 RELEASES_URL = REPO_URL + "/releases"
 
 APP = {
-    "version": "v1.6.3",
+    "version": "v1.6.4",
     "released": "23 Dec 2026",
     "size": "9.3 MB",
-    "bytes": "9703742",
-    "sha256": "3C034E3ACABF15A451053E898457572B0CDC45290DD6E10C953195412A894E28",
+    "bytes": "9703738",
+    "sha256": "68397D8A11322C6634F3130C52E7B57B8705EDD2C264037FA02F49319D7B473F",
     "android": "Android 8.0 or newer",
 }
 
@@ -2874,7 +2874,7 @@ def build_download():
          "Yes. Both the Android USB-OTG app and the Windows PC suite cost nothing "
          "&mdash; no sign-in, no subscription, and no locked pro features."),
         ("Which one should I download &mdash; Android or Windows PC?",
-         "Pick <b>Android (v1.6.3)</b> if you want to flash phone-to-phone over a "
+         "Pick <b>Android (v1.6.4)</b> if you want to flash phone-to-phone over a "
          "USB-OTG cable without a computer. Pick <b>Windows PC (v3.1.1)</b> if you "
          "have a Windows 10/11 PC and want EDL 9008 / MTK BROM unbrick, Wireless ADB "
          "QR pairing, Smart Mi Unlock, or 7.4s Stock Boot extraction."),
